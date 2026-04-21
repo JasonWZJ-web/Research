@@ -85,8 +85,17 @@ class DiffusionTransformerNodeDiscretePolicy(BaseImagePolicy):
 
         self.obs_encoder = obs_encoder
         self.model = model
-        self.parallel_obs_encoder = nn.DataParallel(obs_encoder)
-        self.parallel_model = nn.DataParallel(model)
+        # self.parallel_obs_encoder = nn.DataParallel(obs_encoder)
+        # self.parallel_model = nn.DataParallel(model)
+        self.obs_encoder = obs_encoder
+        self.model = model
+
+        if str(self.device).startswith("cuda"):
+            self.parallel_obs_encoder = nn.DataParallel(obs_encoder)
+            self.parallel_model = nn.DataParallel(model)
+        else:
+            self.parallel_obs_encoder = obs_encoder
+            self.parallel_model = model
 
         self.noise_scheduler = noise_scheduler
         self.mask_generator = LowdimMaskGenerator(

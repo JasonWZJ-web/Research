@@ -119,6 +119,6 @@ class Runner(object):
         return metrics, info
 
 if __name__ == '__main__':
-    ray.init()
+    ray.init(num_cpus=1, num_gpus=0, include_dashboard=False)
     for i in range(NUM_RUN):
         run_test()

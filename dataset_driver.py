@@ -145,6 +145,6 @@ class Runner(object):
 
 
 if __name__ == '__main__':
-    ray.init()
+    ray.init(num_cpus=2, num_gpus=0, include_dashboard=False)
     for i in range(NUM_RUN):
         run_test()
